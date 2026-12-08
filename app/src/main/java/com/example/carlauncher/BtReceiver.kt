@@ -50,9 +50,19 @@ class BtReceiver : BroadcastReceiver() {
         context.startActivity(i)
     }
 
-    // 盡力關閉:先回桌面讓目標變成背景,再結束背景程序
+    // 有開啟無障礙服務:開啟應用程式資訊頁,由服務點「強制停止」。否則盡力結束背景程序
     private fun closeApp(context: Context, pkg: String?) {
         if (pkg.isNullOrEmpty()) return
+        val svc = KillService.instance
+        if (svc != null) {
+            svc.arm()
+            val detail = Intent(
+                android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                android.net.Uri.parse("package:$pkg")
+            ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            context.startActivity(detail)
+            return
+        }
         val home = Intent(Intent.ACTION_MAIN).apply {
             addCategory(Intent.CATEGORY_HOME)
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

@@ -103,6 +103,12 @@ class MainActivity : Activity() {
             }
         })
         root.addView(Button(this).apply {
+            text = "開啟無障礙設定(用於斷線時關閉 App)"
+            setOnClickListener {
+                startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+            }
+        })
+        root.addView(Button(this).apply {
             text = "儲存設定"
             setOnClickListener { save() }
         })
@@ -178,6 +184,7 @@ class MainActivity : Activity() {
             append("\n狀態\n")
             append("藍牙權限:${if (hasBtPermission()) "已授權" else "未授權"}\n")
             append("顯示在其他應用程式上層:${if (overlay) "已授權" else "未授權"}\n")
+            append("無障礙服務:${if (KillService.isEnabled()) "已啟用" else "未啟用"}\n")
             append("已儲存裝置:${prefs.getString(KEY_NAME, null) ?: "無"}\n")
         }
     }

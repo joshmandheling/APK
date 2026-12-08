@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a11y_desc">藍牙斷線後,自動在「應用程式資訊」頁點擊「強制停止」與確認,以關閉指定的 App。不會做其他用途。</string>
+</resources>
